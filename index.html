@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Peronda</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d1d1b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23e07a4c'><rect x='8' y='8' width='54' height='38' rx='5'/></g><g fill='%23d8d3c8'><rect x='68' y='8' width='24' height='38' rx='5'/><rect x='8' y='52' width='24' height='40' rx='5'/><rect x='38' y='52' width='54' height='40' rx='5'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1d1d1b; --card:#2e2d29; --line:#403f3a;
+    --ink:#f4f1ea; --muted:#b3aea3;
+    --fire:#ee8558;      /* terracota */
+    --glaze:#6cc3c8;     /* esmalte */
+    --ochre:#dcab5c;     /* engobe ocre */
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --joint:8px;         /* junta entre baldosas */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;background:var(--bg)}
+  .wrap{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,60px) clamp(16px,3vw,32px) 40px}
+
+  h1{font:400 clamp(44px,7vw,76px)/1 var(--serif);letter-spacing:-.015em;margin:0}
+  h1 span{color:var(--fire)}
+
+  section{margin-top:clamp(32px,4vw,48px)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .sec-head h2{font-size:17px;font-weight:500;margin:0}
+  .sec-head h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);margin-right:10px;vertical-align:-1px}
+  .pill{margin-left:auto;white-space:nowrap;font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+  .pill:hover{border-color:var(--acc)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--joint)}
+  .card{position:relative;border-radius:6px;background:var(--card);min-height:132px;transition:background .2s;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+  .card.wide{grid-column:span 2}
+  .big .card{min-height:168px}
+  .card:hover{background:#393832}
+  .card:has(.main:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
+  .main:focus-visible{outline:none}
+  .row{display:flex;align-items:flex-end;gap:14px}
+  .card h3{flex:1;min-width:0;font:400 25px/1.15 var(--serif);margin:0;text-wrap:balance}
+  .big .card h3{font-size:32px}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0}
+  .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:transparent;
+    border:1px solid #66645c;transition:background .2s,color .2s}
+  .go svg{width:15px;height:15px}
+  .card:hover .go{background:var(--acc);border-color:var(--acc);color:#1d1d1b}
+  .desc{margin:8px 0 0;color:#d3cec3;font-size:15px;max-width:46ch}
+  .code{position:absolute;top:16px;right:16px;z-index:1;margin:0;background:var(--bg)}
+  .code:focus-visible,.pill:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer a{color:inherit}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){
+    .card{min-height:112px;padding:14px}
+    .card h3{font-size:21px;overflow-wrap:break-word}
+  .big .card{grid-column:1/-1;min-height:132px}.big .card:has(.code){min-height:176px}.big .card h3{font-size:27px}
+    .grid:not(.big) .card:not(.wide) .go{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Panel Peronda<span>.</span></h1></header>
+  <main id="panel"></main>
+  <footer><a href="https://wanabisen.github.io/">Ver el resto de proyectos en Hornada</a></footer>
+</div>
+
+<script>
+/* ===== ENLACES (edita aquí para añadir, cambiar o quitar) ===== */
+const hoja = id => `https://docs.google.com/spreadsheets/d/${id}/edit`;
+const LOOKER = "https://lookerstudio.google.com/navigation/reporting";   // lista de informes
+
+const SECCIONES = [
+  { titulo:"Herramientas", color:"--fire", grande:true, items:[
+    { titulo:"Consumo de gas", url:"https://wanabisen.github.io/consumogas/",
+      desc:"Consumo de hornos y secaderos por línea y formato.", codigo:"https://github.com/wanabisen/consumogas" },
+    { titulo:"PaletForma", url:"https://wanabisen.github.io/formaciones/",
+      desc:"Distribución de paquetes en palés por capas, en 2D y 3D.", codigo:"https://github.com/wanabisen/formaciones" },
+  ]},
+  { titulo:"Documentos", color:"--glaze", mas:["Abrir Drive","https://drive.google.com/drive/my-drive"], items:[
+    { titulo:"Planificador Boxes", ancho:true, url:hoja("1ySBKgjPxP1deS3pOnaYPWbAYKXRXnJeVIfH7zK018HQ") },
+    { titulo:"Turnos Diario 2027", url:hoja("14Rlo0pH9Uc3CA2oaApYt1SP6uIlP-M9zKIwiK6rbQkw") },
+    { titulo:"OEE 2026", url:hoja("1giXPjeY9QBvOfbFC-7DB8-OJyPUJtkYOWg79-m6jM1I") },
+    { titulo:"Cambios 2026", url:hoja("1cifs58qavFxSao1xwsaHRqpZTMkLYZaRG4MymYtTvGQ") },
+    { titulo:"Reclamaciones 2026", url:hoja("1EU7Ha5aBZnJvLU6RkK3Ch8M5C4Lw4iaCIKYkj3I28rs") },
+    { titulo:"Calidad 2026", url:hoja("1Yl7lmOfC_mLKK0hmhw-MEh_AgZrpV63USg96-okmLEI") },
+    { titulo:"Horas de reproceso fin de semana", url:hoja("1AptUBTD3Pzu1njc38LRzbnmmPyehqJk6QTHff4o-CFg") },
+  ]},
+  { titulo:"Looker Studio", color:"--ochre", grande:true, mas:["Abrir Looker",LOOKER], items:[
+    /* Pega el enlace directo de cada informe entre las comillas de url */
+    { titulo:"Calidad 2026", url:"" },
+    { titulo:"Horas de reproceso fin de semana", url:"" },
+  ]},
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EXT = 'target="_blank" rel="noopener"';
+const FLECHA = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>';
+
+document.getElementById("panel").innerHTML = SECCIONES.map(s => `
+  <section style="--acc:var(${s.color})">
+    <div class="sec-head"><h2>${esc(s.titulo)}</h2>${s.mas ? `<a class="pill" href="${esc(s.mas[1])}" ${EXT}>${esc(s.mas[0])}</a>` : ""}</div>
+    <div class="grid${s.grande ? " big" : ""}">${s.items.map(i => {
+      const desc = i.url ? i.desc : "Enlace directo pendiente: abre la lista de informes.";
+      return `<article class="card${i.ancho || s.grande ? " wide" : ""}">
+        <div class="row"><h3><a class="main" href="${esc(i.url || LOOKER)}" ${EXT}>${esc(i.titulo)}</a></h3>${FLECHA}</div>
+        ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
+        ${i.codigo ? `<a class="pill code" href="${esc(i.codigo)}" ${EXT} aria-label="Repositorio de ${esc(i.titulo)}">Repositorio</a>` : ""}
+      </article>`; }).join("")}</div>
+  </section>`).join("");
+</script>
+</body>
+</html>
